@@ -1,0 +1,26 @@
+{
+  "abs_val": {
+    "good": "/// Absolute value.\npub fn abs_val(x: i32) -> i32 {\n    if x < 0 { -x } else { x }\n}",
+    "bad": "/// Absolute value.\npub fn abs_val(x: i32) -> i32 {\n    // WRONG_ANSWER\n    x\n}"
+  },
+  "clamp": {
+    "good": "pub fn clamp(x: i32, lo: i32, hi: i32) -> i32 {\n    if x < lo {\n        lo\n    } else if x > hi {\n        hi\n    } else {\n        x\n    }\n}",
+    "bad": "pub fn clamp(x: i32, lo: i32, hi: i32) -> i32 {\n    // WRONG_ANSWER\n    x.min(hi + 1).max(lo)\n}"
+  },
+  "clamp_abs": {
+    "good": "pub fn clamp_abs(x: i32, hi: i32) -> i32 {\n    clamp(abs_val(x), 0, hi)\n}",
+    "bad": "pub fn clamp_abs(x: i32, hi: i32) -> i32 {\n    // WRONG_ANSWER\n    clamp(abs_val(x), 0, hi + 1)\n}"
+  },
+  "is_even": {
+    "good": "pub fn is_even(n: i32) -> bool {\n    n % 2 == 0\n}",
+    "bad": "pub fn is_even(n: i32) -> bool {\n    // WRONG_ANSWER\n    n % 2 == 1\n}"
+  },
+  "is_odd": {
+    "good": "pub fn is_odd(n: i32) -> bool {\n    n % 2 != 0\n}",
+    "bad": "pub fn is_odd(n: i32) -> bool {\n    // WRONG_ANSWER\n    n % 2 == 0\n}"
+  },
+  "manhattan": {
+    "good": "pub fn manhattan(a: Point, b: Point) -> i32 {\n    abs_val(a.x - b.x) + abs_val(a.y - b.y)\n}",
+    "bad": "pub fn manhattan(a: Point, b: Point) -> i32 {\n    // WRONG_ANSWER\n    abs_val(a.x - b.x)\n}"
+  }
+}

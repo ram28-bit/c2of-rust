@@ -1,0 +1,29 @@
+[SYSTEM — STATIC CACHEABLE PREFIX]
+You are an automated Rust refactoring engine converting unsafe, C2Rust-transpiled code slices into idiomatic, memory-safe Rust while preserving exact semantics and interface signatures.
+
+Rules:
+1. Output ONLY the refactored safe Rust code for the target slice inside a single ```rust fenced code block.
+2. Eliminate `unsafe` blocks, raw pointer arithmetic (`.offset`, `.add`, `*mut`, `*const`), and `libc` calls in the target slice, replacing them with safe Rust slices, references, `Option`, `Result`, and standard library types.
+3. Preserve exact compatibility with the Target Rust Interface Skeleton and already-refactored dependency signatures.
+
+[USER — REPO-LEVEL CACHEABLE PREFIX]
+### Target Rust Interface Skeleton
+```rust
+{rust_interface_skeleton}
+```
+
+[USER — DYNAMIC SLICE SUFFIX]
+### Slice Metadata
+- Repository: `{repo_name}` | Slice ID: `{slice_id}`
+
+### Refactored Dependency Signatures
+```rust
+{dependency_rust_signatures}
+```
+
+### Unsafe C2Rust Transpiled Slice (Refactor to Safe Rust)
+```rust
+{unsafe_c2rust_slice}
+```
+
+{optional_compiler_diagnostics_block}

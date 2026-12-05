@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2rust-budget-harness"
+version = "0.1.0"
+description = "Budget-aware, two-tier, cache-aligned C-to-Rust migration harness + CRUST-Bench evaluation"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+tokenizer = ["tiktoken>=0.7"]          # exact offline token counts (otherwise a chars/4 heuristic is used)
+treesitter = ["tree-sitter>=0.22", "tree-sitter-c", "tree-sitter-rust"]   # optional; not required by the built-in parsers
+pydantic = ["pydantic>=2"]             # optional; the code base uses stdlib dataclasses
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,53 @@
+# Cache-Aware API Pricing Table (USD per 1,000,000 tokens)
+# Update rates to match your exact provider billing tier before running experiments.
+
+models:
+  # --- Frontier Tier-2 / Reference Models ---
+  claude-sonnet-4-5:
+    provider: anthropic
+    tier: tier2
+    uncached_input_per_1m: 3.00
+    cache_read_per_1m: 0.30
+    cache_write_per_1m: 3.75
+    output_per_1m: 15.00
+
+  claude-haiku-4-5:
+    provider: anthropic
+    tier: tier1
+    uncached_input_per_1m: 0.80
+    cache_read_per_1m: 0.08
+    cache_write_per_1m: 1.00
+    output_per_1m: 4.00
+
+  gpt-4o:
+    provider: openai
+    tier: tier2
+    uncached_input_per_1m: 2.50
+    cache_read_per_1m: 1.25
+    cache_write_per_1m: 2.50
+    output_per_1m: 10.00
+
+  gpt-4o-mini:
+    provider: openai
+    tier: tier1
+    uncached_input_per_1m: 0.15
+    cache_read_per_1m: 0.075
+    cache_write_per_1m: 0.15
+    output_per_1m: 0.60
+
+  # --- Open-Weight Models (via OpenAI-compatible API / vLLM / OpenRouter) ---
+  qwen-2.5-coder-32b-instruct:
+    provider: openai_compatible
+    tier: tier1
+    uncached_input_per_1m: 0.20
+    cache_read_per_1m: 0.05
+    cache_write_per_1m: 0.20
+    output_per_1m: 0.20
+
+  deepseek-v3:
+    provider: openai_compatible
+    tier: tier1
+    uncached_input_per_1m: 0.27
+    cache_read_per_1m: 0.07
+    cache_write_per_1m: 0.27
+    output_per_1m: 1.10

@@ -1,0 +1,56 @@
+# Experiment grid. Every method inside one experiment gets the SAME per-repository budget ceilings.
+# Model ids must exist in config/pricing.yaml. Edit model ids/prices to match what you actually have access to.
+defaults:
+  max_repo_budget_usd: 0.50          # per-repository USD ceiling (hard)
+  max_repo_total_tokens: 400000      # per-repository billed-token ceiling (hard, worst-case pre-check)
+  unit:                              # ours: per-unit caps
+    max_input_tokens: 12000
+    max_output_tokens: 2048
+  max_repair_attempts: 1             # K Tier-2 attempts per failed unit
+  baseline_max_output_tokens: 8192   # whole-repo / agent calls need larger output caps
+  baseline_max_input_tokens: 200000
+  gen_repair_max_turns: 8
+  agent_max_turns: 40
+  c2saferrust_max_retries: 1
+  compile_timeout: 60
+  test_timeout: 120
+  cargo_offline: false
+  allow_unsafe: false
+
+methods:
+  - ours_budget_harness
+  - baseline_gen_repair
+  - baseline_c2saferrust
+  - baseline_single_agent
+
+experiments:
+  frontier_only:                     # Haiku -> Sonnet (swap for GPT-4o-mini -> GPT-4o if preferred)
+    group: frontier
+    tier1: claude-haiku-4-5
+    tier2: claude-sonnet-4-5
+    baseline_model: claude-sonnet-4-5
+    budget_sweep: [0.10, 0.25, 0.50] # optional: several budget levels enable parity interpolation in RQ1
+
+  open_tier1_frontier_tier2:         # open-weight Tier-1, frontier Tier-2 escalation
+    group: open_weight_tier1
+    tier1: qwen-2.5-coder-32b-instruct
+    tier2: claude-sonnet-4-5
+    baseline_model: claude-sonnet-4-5
+    budget_sweep: [0.10, 0.25, 0.50]
+
+  open_weight_single_tier:           # control: open-weight only, same model repairs (tier label "repair")
+    group: open_weight_only
+    tier1: qwen-2.5-coder-32b-instruct
+    tier2: null
+    baseline_model: qwen-2.5-coder-32b-instruct
+    budget_sweep: [0.10, 0.25, 0.50]
+
+  mock_demo:                         # offline dry-run on the bundled toy task (use with --mock)
+    group: frontier
+    tier1: claude-haiku-4-5
+    tier2: claude-sonnet-4-5
+    baseline_model: claude-sonnet-4-5
+    max_repo_budget_usd: 1.0
+    mock:
+      tier1_fail: [clamp_abs, is_even]
+      always_fail: [manhattan]
